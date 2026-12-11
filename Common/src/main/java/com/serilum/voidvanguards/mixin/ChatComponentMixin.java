@@ -12,8 +12,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(value = ChatComponent.class, priority = 1001)
 public class ChatComponentMixin {
-	@Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;IIILnet/minecraft/client/gui/components/ChatComponent$DisplayMode;Z)V", at = @At(value = "HEAD"))
-	private void fadeChatDuringFlicker(GuiGraphicsExtractor guiGraphics, Font font, int $$2, int $$3, int $$4, ChatComponent.DisplayMode displayMode, boolean $$6, CallbackInfo ci) {
+	@Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;ILnet/minecraft/client/gui/components/ChatComponent$DisplayMode;Z)V", at = @At(value = "HEAD"))
+	private void fadeChatDuringFlicker(GuiGraphicsExtractor guiGraphics, Font font, int $$2, ChatComponent.DisplayMode displayMode, boolean $$4, CallbackInfo ci) {
 		if (ClientVariables.lastFlickerAlpha <= 0.01F) {
 			return;
 		}

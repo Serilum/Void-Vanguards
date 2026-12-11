@@ -1,7 +1,7 @@
 package com.serilum.voidvanguards.parts.vanguard.util;
 
-import com.natamus.collective.functions.EntityFunctions;
-import com.natamus.collective.functions.TaskFunctions;
+import com.serilum.collective.functions.EntityFunctions;
+import com.serilum.collective.functions.TaskFunctions;
 import com.serilum.voidvanguards.data.HeadData;
 import com.serilum.voidvanguards.parts.vanguard.data.VanguardConstants;
 import net.minecraft.ChatFormatting;

@@ -1,9 +1,9 @@
 package com.serilum.voidvanguards.events;
 
 import com.mojang.datafixers.util.Pair;
-import com.natamus.collective.functions.BlockPosFunctions;
-import com.natamus.collective.functions.MessageFunctions;
-import com.natamus.collective.services.Services;
+import com.serilum.collective.functions.BlockPosFunctions;
+import com.serilum.collective.functions.MessageFunctions;
+import com.serilum.collective.services.Services;
 import com.serilum.voidvanguards.data.ServerSaveData;
 import com.serilum.voidvanguards.parts.voidborn.functions.VoidbornFunctions;
 import com.serilum.voidvanguards.parts.voidborn.util.VoidbornUtil;

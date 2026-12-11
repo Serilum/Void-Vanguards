@@ -1,10 +1,10 @@
 package com.serilum.voidvanguards;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
-import com.natamus.collective.fabric.callbacks.CollectiveBlockEvents;
-import com.natamus.collective.fabric.callbacks.CollectiveEntityEvents;
-import com.natamus.collective.fabric.callbacks.CollectivePlayerEvents;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
+import com.serilum.collective.fabric.callbacks.CollectiveBlockEvents;
+import com.serilum.collective.fabric.callbacks.CollectiveEntityEvents;
+import com.serilum.collective.fabric.callbacks.CollectivePlayerEvents;
 import com.serilum.voidvanguards.cmd.CommandVoidVanguards;
 import com.serilum.voidvanguards.events.VoidBlockEvents;
 import com.serilum.voidvanguards.events.VoidEntityEvents;

@@ -1,8 +1,8 @@
 package com.serilum.voidvanguards.events;
 
-import com.natamus.collective.functions.MessageFunctions;
-import com.natamus.collective.functions.TaskFunctions;
-import com.natamus.collective.implementations.networking.api.Dispatcher;
+import com.serilum.collective.functions.MessageFunctions;
+import com.serilum.collective.functions.TaskFunctions;
+import com.serilum.collective.implementations.networking.api.Dispatcher;
 import com.serilum.voidvanguards.data.ServerSaveData;
 import com.serilum.voidvanguards.networking.packets.ToClientSkyShipEntersOrbitPacket;
 import com.serilum.voidvanguards.parts.story.functions.StoryFunctions;

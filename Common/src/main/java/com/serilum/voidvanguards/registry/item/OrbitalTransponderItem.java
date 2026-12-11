@@ -1,8 +1,8 @@
 package com.serilum.voidvanguards.registry.item;
 
 import com.mojang.datafixers.util.Pair;
-import com.natamus.collective.functions.MessageFunctions;
-import com.natamus.collective.services.Services;
+import com.serilum.collective.functions.MessageFunctions;
+import com.serilum.collective.services.Services;
 import com.serilum.voidvanguards.data.ServerSaveData;
 import com.serilum.voidvanguards.parts.cosmos.functions.CosmosDimensionFunctions;
 import com.serilum.voidvanguards.util.SaveLoadUtils;

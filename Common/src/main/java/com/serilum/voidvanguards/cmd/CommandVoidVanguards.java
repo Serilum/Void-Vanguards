@@ -1,14 +1,12 @@
 package com.serilum.voidvanguards.cmd;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
-import com.natamus.collective.functions.MessageFunctions;
-import com.natamus.collective.functions.StringFunctions;
-import com.natamus.collective.implementations.networking.api.Dispatcher;
+import com.serilum.collective.functions.MessageFunctions;
+import com.serilum.collective.functions.StringFunctions;
+import com.serilum.collective.implementations.networking.api.Dispatcher;
 import com.serilum.voidvanguards.data.HeadData;
 import com.serilum.voidvanguards.data.ServerSaveData;
 import com.serilum.voidvanguards.networking.packets.ToClientResetSkyShipPacket;
@@ -19,11 +17,14 @@ import com.serilum.voidvanguards.util.Reference;
 import com.serilum.voidvanguards.util.Util;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.permissions.Permissions;
 import net.minecraft.util.Prediction;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -34,7 +35,7 @@ import java.util.UUID;
 
 public class CommandVoidVanguards {
 	public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
-		dispatcher.register(Commands.literal(Reference.MOD_ID).requires((iCommandSender) -> { return iCommandSender.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER); })
+		dispatcher.register(Commands.literal(Reference.MOD_ID).requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 			.then(Commands.literal("reset")
 			.executes((command) -> {
 				CommandSourceStack source = command.getSource();
@@ -145,22 +146,22 @@ public class CommandVoidVanguards {
 				return 1;
 			})))
 			.then(Commands.literal("head")
-			.then(Commands.argument("head-name", StringArgumentType.string()).suggests(headStackSuggestions)
+			.then(Commands.argument("head-name", StringArgument.string()).suggests(headStackSuggestions)
 			.executes((command) -> {
 				return headCommand(command, 1);
 			})))
 			.then(Commands.literal("head")
-			.then(Commands.argument("head-name", StringArgumentType.string()).suggests(headStackSuggestions)
-			.then(Commands.argument("amount", IntegerArgumentType.integer(1, 64))
+			.then(Commands.argument("head-name", StringArgument.string()).suggests(headStackSuggestions)
+			.then(Commands.argument("amount", IntegerArgument.integer(1, 64))
 			.executes((command) -> {
-				return headCommand(command, IntegerArgumentType.getInteger(command, "amount"));
+				return headCommand(command, IntegerArgument.getInteger(command, "amount"));
 			}))))
 		);
 	}
 
 	private static int headCommand(CommandContext<CommandSourceStack> command, int amount) {
 		CommandSourceStack source = command.getSource();
-		String headName = StringArgumentType.getString(command, "head-name").toLowerCase();
+		String headName = StringArgument.getString(command, "head-name").toLowerCase();
 
 		if (!HeadData.getHeadNames().contains(headName)) {
 			MessageFunctions.sendTranslatableMessage(source, "collective.voidvanguards.message.headnameexistget", ChatFormatting.RED, headName);
@@ -192,9 +193,9 @@ public class CommandVoidVanguards {
 		return 1;
 	}
 
-	public static final SuggestionProvider<CommandSourceStack> headStackSuggestions = (context, builder) -> SharedSuggestionProvider.suggest(
+	public static final SuggestionProvider<CommandSourceStack> headStackSuggestions = SuggestionProviders.serverOnly((server, context, builder) -> SuggestionContext.suggest(
 		HeadData.getHeadNames(), builder,
 		value -> value,
 		value -> Component.literal(value)
-	);
+	));
 }

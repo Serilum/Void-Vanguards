@@ -1,7 +1,7 @@
 package com.serilum.voidvanguards.util;
 
 import com.mojang.datafixers.util.Pair;
-import com.natamus.collective.implementations.networking.api.Dispatcher;
+import com.serilum.collective.implementations.networking.api.Dispatcher;
 import com.serilum.voidvanguards.data.ClientSaveData;
 import com.serilum.voidvanguards.data.Constants;
 import com.serilum.voidvanguards.data.ServerSaveData;

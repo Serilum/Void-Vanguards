@@ -1,6 +1,6 @@
 package com.serilum.voidvanguards;
 
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.ShouldLoadCheck;
 import com.serilum.voidvanguards.events.VoidClientEvents;
 import com.serilum.voidvanguards.util.Reference;
 import net.fabricmc.api.ClientModInitializer;

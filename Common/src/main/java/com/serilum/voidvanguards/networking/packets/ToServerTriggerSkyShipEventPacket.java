@@ -1,7 +1,7 @@
 package com.serilum.voidvanguards.networking.packets;
 
-import com.natamus.collective.implementations.networking.data.PacketContext;
-import com.natamus.collective.implementations.networking.data.Side;
+import com.serilum.collective.implementations.networking.data.PacketContext;
+import com.serilum.collective.implementations.networking.data.Side;
 import com.serilum.voidvanguards.data.ServerSaveData;
 import com.serilum.voidvanguards.parts.vanguard.functions.VanguardFunctions;
 import com.serilum.voidvanguards.util.Reference;

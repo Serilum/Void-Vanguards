@@ -1,6 +1,6 @@
 package com.serilum.voidvanguards.events;
 
-import com.natamus.collective.functions.MessageFunctions;
+import com.serilum.collective.functions.MessageFunctions;
 import com.serilum.voidvanguards.data.Constants;
 import com.serilum.voidvanguards.data.ServerSaveData;
 import com.serilum.voidvanguards.parts.cosmos.util.CosmosDimensionUtil;

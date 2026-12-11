@@ -1,8 +1,8 @@
 package com.serilum.voidvanguards;
 
-import com.natamus.collective.functions.CreativeModeTabFunctions;
-import com.natamus.collective.globalcallbacks.CollectiveGuiCallback;
-import com.natamus.collective.services.Services;
+import com.serilum.collective.functions.CreativeModeTabFunctions;
+import com.serilum.collective.globalcallbacks.CollectiveGuiCallback;
+import com.serilum.collective.services.Services;
 import com.serilum.voidvanguards.config.ConfigHandler;
 import com.serilum.voidvanguards.events.VoidClientEvents;
 import com.serilum.voidvanguards.networking.PacketRegistration;
@@ -17,7 +17,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.ItemLore;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -51,7 +51,7 @@ public class ModCommon {
 				modEventBusObject,
 				Identifier.fromNamespaceAndPath(Reference.MOD_ID, "cosmos_portal"),
 				(properties) -> new CosmosPortalBlock(properties),
-				BlockBehaviour.Properties.of().noCollision().randomTicks().strength(-1.0F).sound(SoundType.GLASS).lightLevel(($$0x) -> 11).pushReaction(PushReaction.IMMOVEABLE).mapColor(MapColor.COLOR_CYAN),
+				BlockBehaviour.Properties.of().noCollision().randomTicks().strength(-1.0F).sound(BlockSoundSets.GLASS).lightLevel(($$0x) -> 11).pushReaction(PushReaction.IMMOVEABLE).mapColor(MapColor.COLOR_CYAN),
 				true
 		);
 

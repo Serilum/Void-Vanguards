@@ -1,8 +1,8 @@
 package com.serilum.voidvanguards.networking.packets;
 
-import com.natamus.collective.functions.TaskFunctions;
-import com.natamus.collective.implementations.networking.data.PacketContext;
-import com.natamus.collective.implementations.networking.data.Side;
+import com.serilum.collective.functions.TaskFunctions;
+import com.serilum.collective.implementations.networking.data.PacketContext;
+import com.serilum.collective.implementations.networking.data.Side;
 import com.serilum.voidvanguards.data.ClientVariables;
 import com.serilum.voidvanguards.util.Reference;
 import net.minecraft.network.FriendlyByteBuf;

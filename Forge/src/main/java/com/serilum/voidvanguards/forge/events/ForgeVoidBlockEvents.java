@@ -1,6 +1,6 @@
 package com.serilum.voidvanguards.forge.events;
 
-import com.natamus.collective.functions.WorldFunctions;
+import com.serilum.collective.functions.WorldFunctions;
 import com.serilum.voidvanguards.events.VoidBlockEvents;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;

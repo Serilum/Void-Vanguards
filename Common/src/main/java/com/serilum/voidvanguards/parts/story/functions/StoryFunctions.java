@@ -1,11 +1,11 @@
 package com.serilum.voidvanguards.parts.story.functions;
 
 import com.mojang.datafixers.util.Pair;
-import com.natamus.collective.functions.ItemFunctions;
-import com.natamus.collective.functions.MessageFunctions;
-import com.natamus.collective.functions.TaskFunctions;
-import com.natamus.collective.implementations.networking.api.Dispatcher;
-import com.natamus.collective.services.Services;
+import com.serilum.collective.functions.ItemFunctions;
+import com.serilum.collective.functions.MessageFunctions;
+import com.serilum.collective.functions.TaskFunctions;
+import com.serilum.collective.implementations.networking.api.Dispatcher;
+import com.serilum.collective.services.Services;
 import com.serilum.voidvanguards.data.ServerSaveData;
 import com.serilum.voidvanguards.networking.packets.ToClientQueueScreenFlickerEffectPacket;
 import com.serilum.voidvanguards.parts.cosmos.functions.CosmosDimensionFunctions;

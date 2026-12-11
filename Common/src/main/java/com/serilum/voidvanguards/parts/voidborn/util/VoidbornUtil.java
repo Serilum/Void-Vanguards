@@ -1,7 +1,7 @@
 package com.serilum.voidvanguards.parts.voidborn.util;
 
 import com.mojang.datafixers.util.Pair;
-import com.natamus.collective.functions.TaskFunctions;
+import com.serilum.collective.functions.TaskFunctions;
 import com.serilum.voidvanguards.data.HeadData;
 import com.serilum.voidvanguards.parts.cosmos.util.CosmosDimensionUtil;
 import com.serilum.voidvanguards.parts.vanguard.util.VanguardUtil;

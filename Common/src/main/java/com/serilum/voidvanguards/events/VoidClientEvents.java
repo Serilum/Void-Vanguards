@@ -1,6 +1,6 @@
 package com.serilum.voidvanguards.events;
 
-import com.natamus.collective.functions.MessageFunctions;
+import com.serilum.collective.functions.MessageFunctions;
 import com.serilum.voidvanguards.config.ConfigHandler;
 import com.serilum.voidvanguards.data.ClientConstants;
 import com.serilum.voidvanguards.data.ClientVariables;

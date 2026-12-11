@@ -1,6 +1,6 @@
 package com.serilum.voidvanguards.parts.skyship.functions;
 
-import com.natamus.collective.implementations.networking.api.Dispatcher;
+import com.serilum.collective.implementations.networking.api.Dispatcher;
 import com.serilum.voidvanguards.config.ConfigHandler;
 import com.serilum.voidvanguards.data.ClientConstants;
 import com.serilum.voidvanguards.networking.packets.ToServerTriggerSkyShipEventPacket;

@@ -1,7 +1,7 @@
 package com.serilum.voidvanguards.parts.vanguard.functions;
 
 import com.mojang.authlib.GameProfile;
-import com.natamus.collective.functions.*;
+import com.serilum.collective.functions.*;
 import com.serilum.voidvanguards.data.HeadData;
 import com.serilum.voidvanguards.data.ServerSaveData;
 import com.serilum.voidvanguards.parts.cosmos.functions.CosmosDimensionFunctions;

@@ -1,7 +1,7 @@
 package com.serilum.voidvanguards;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
 import com.serilum.voidvanguards.forge.config.IntegrateForgeConfig;
 import com.serilum.voidvanguards.forge.events.*;
 import com.serilum.voidvanguards.util.Reference;

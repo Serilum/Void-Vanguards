@@ -1,6 +1,6 @@
 package com.serilum.voidvanguards.registry.item;
 
-import com.natamus.collective.functions.MessageFunctions;
+import com.serilum.collective.functions.MessageFunctions;
 import com.serilum.voidvanguards.data.ServerSaveData;
 import com.serilum.voidvanguards.parts.story.functions.StoryFunctions;
 import net.minecraft.ChatFormatting;

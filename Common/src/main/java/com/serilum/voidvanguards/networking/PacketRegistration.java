@@ -1,6 +1,6 @@
 package com.serilum.voidvanguards.networking;
 
-import com.natamus.collective.implementations.networking.api.Network;
+import com.serilum.collective.implementations.networking.api.Network;
 import com.serilum.voidvanguards.networking.packets.*;
 
 public class PacketRegistration {

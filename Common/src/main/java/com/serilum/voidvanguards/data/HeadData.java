@@ -1,8 +1,8 @@
 package com.serilum.voidvanguards.data;
 
 import com.mojang.authlib.GameProfile;
-import com.natamus.collective.functions.HeadFunctions;
-import com.natamus.collective.functions.StringFunctions;
+import com.serilum.collective.functions.HeadFunctions;
+import com.serilum.collective.functions.StringFunctions;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;

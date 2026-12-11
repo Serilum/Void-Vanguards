@@ -1,6 +1,6 @@
 package com.serilum.voidvanguards.parts.skyship.functions;
 
-import com.mojang.blaze3d.pipeline.RenderTarget;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.ByteBufferBuilder;
@@ -16,21 +16,24 @@ import com.serilum.voidvanguards.parts.skyship.data.SkyShipColours;
 import com.serilum.voidvanguards.parts.skyship.data.SkyShipPatterns;
 import com.serilum.voidvanguards.parts.skyship.data.SkyShipVariables;
 import com.serilum.voidvanguards.parts.skyship.util.SkyShipUtil;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.variant.DebugPrimitiveRenderPipelineVariant;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 import java.nio.ByteBuffer;
-import java.util.Optional;
-import java.util.OptionalDouble;
 
 public class SkyShipRenderFunctions {
 	private static final ByteBufferBuilder skyShipByteBufferBuilder = new ByteBufferBuilder(2048);
 	private static @Nullable GpuBuffer skyShipVertexBuffer = null;
+	private static PrimitiveTopology skyShipPrimitiveTopology = PrimitiveTopology.QUADS;
+	private static int skyShipIndexCount = 0;
 
-	public static void renderOrbitingShip(Matrix4f matrix) {
+	public static void prepareOrbitingShip(Matrix4f matrix) {
+		skyShipIndexCount = 0;
+
 		if (ClientConstants.mc.level == null) {
 			return;
 		}
@@ -175,7 +178,7 @@ public class SkyShipRenderFunctions {
 					.setColor(haloColor[0], haloColor[1], haloColor[2], SkyShipVariables.skyShipHaloAlpha);
 		}
 
-		drawSkyQuads(buffer);
+		uploadSkyQuads(buffer);
 	}
 
 	private static void renderExplosionFrame(Matrix4f matrix, double time, Vector3f skyShipPos, Vector3f offset, int explosionFrame) {
@@ -228,34 +231,40 @@ public class SkyShipRenderFunctions {
 			}
 		}
 
-		drawSkyQuads(buffer);
+		uploadSkyQuads(buffer);
 	}
 
-	private static void drawSkyQuads(BufferBuilder buffer) {
+	private static void uploadSkyQuads(BufferBuilder buffer) {
 		MeshData meshData = buffer.build();
 		if (meshData == null) {
 			return;
 		}
 
-		int indexCount = meshData.drawState().indexCount();
-		PrimitiveTopology primitiveTopology = meshData.drawState().primitiveTopology();
+		skyShipIndexCount = meshData.drawState().indexCount();
+		skyShipPrimitiveTopology = meshData.drawState().primitiveTopology();
 		uploadSkyShipVertices(meshData.vertexBuffer());
 		meshData.close();
+	}
 
-		RenderSystem.AutoStorageIndexBuffer autoIndices = RenderSystem.getSequentialBuffer(primitiveTopology);
-		GpuBuffer indexBuffer = autoIndices.getBuffer(indexCount);
+	public static void drawOrbitingShip(RenderPass renderPass) {
+		if (skyShipIndexCount == 0) {
+			return;
+		}
+
+		RenderSystem.AutoStorageIndexBuffer autoIndices = RenderSystem.getSequentialBuffer(skyShipPrimitiveTopology);
+		GpuBuffer indexBuffer = autoIndices.getBuffer(skyShipIndexCount);
 
 		GpuBufferSlice dynamicTransforms = RenderSystem.getDynamicUniforms().writeTransform(new Matrix4f());
-		RenderTarget mainRenderTarget = ClientConstants.mc.gameRenderer.mainRenderTarget();
+		RenderPipeline skyShipPipeline = RenderPipelines.debugPrimitive(new RenderPipelines.DebugPrimitiveParameters(DebugPrimitiveRenderPipelineVariant.QUADS, null));
 
-		try (RenderPass renderPass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "Void Vanguards sky ship", mainRenderTarget.getColorTextureView(), Optional.empty(), mainRenderTarget.getDepthTextureView(), OptionalDouble.empty())) {
-			renderPass.setPipeline(RenderSystem.getCompiledPipeline(RenderPipelines.DEBUG_QUADS));
-			RenderSystem.bindDefaultUniforms(renderPass);
-			renderPass.setUniform("DynamicTransforms", dynamicTransforms);
-			renderPass.setIndexBuffer(indexBuffer, autoIndices.type());
-			renderPass.setVertexBuffer(0, skyShipVertexBuffer.slice());
-			renderPass.drawIndexed(indexCount, 1, 0, 0, 0);
-		}
+		renderPass.pushDebugGroup(() -> "Void Vanguards sky ship");
+		renderPass.setPipeline(RenderSystem.getCompiledPipeline(skyShipPipeline, renderPass.activeSubpass()));
+		RenderSystem.bindDefaultUniforms(renderPass);
+		renderPass.setUniform("DynamicTransforms", dynamicTransforms);
+		renderPass.setIndexBuffer(indexBuffer, autoIndices.type());
+		renderPass.setVertexBuffer(0, skyShipVertexBuffer.slice());
+		renderPass.drawIndexed(skyShipIndexCount, 1, 0, 0, 0);
+		renderPass.popDebugGroup();
 	}
 
 	private static void uploadSkyShipVertices(ByteBuffer vertexData) {

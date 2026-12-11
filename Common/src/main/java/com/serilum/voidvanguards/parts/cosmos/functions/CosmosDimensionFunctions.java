@@ -1,11 +1,11 @@
 package com.serilum.voidvanguards.parts.cosmos.functions;
 
 import com.mojang.datafixers.util.Pair;
-import com.natamus.collective.functions.MessageFunctions;
-import com.natamus.collective.functions.TaskFunctions;
-import com.natamus.collective.schematic.ParseSchematicFile;
-import com.natamus.collective.schematic.ParsedSchematicObject;
-import com.natamus.collective.services.Services;
+import com.serilum.collective.functions.MessageFunctions;
+import com.serilum.collective.functions.TaskFunctions;
+import com.serilum.collective.schematic.ParseSchematicFile;
+import com.serilum.collective.schematic.ParsedSchematicObject;
+import com.serilum.collective.services.Services;
 import com.serilum.voidvanguards.data.Constants;
 import com.serilum.voidvanguards.data.ServerSaveData;
 import com.serilum.voidvanguards.parts.cosmos.util.CosmosDimensionUtil;

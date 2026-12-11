@@ -1,6 +1,6 @@
 package com.serilum.voidvanguards.mixin;
 
-import com.natamus.collective.functions.TaskFunctions;
+import com.serilum.collective.functions.TaskFunctions;
 import com.serilum.voidvanguards.data.HeadData;
 import com.serilum.voidvanguards.parts.voidborn.data.VoidbornConstants;
 import com.serilum.voidvanguards.util.Reference;
